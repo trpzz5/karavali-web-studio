@@ -286,7 +286,7 @@ footer{padding:30px clamp(16px,6vw,90px);display:flex;justify-content:space-betw
   const waMsg = encodeURIComponent("Hi! I saw your website. I'd like a free sample homepage for my business.");
   document.querySelectorAll("[data-wa]").forEach(a => {
     if (waOK) { a.href = "https://wa.me/91" + S.whatsapp + "?text=" + waMsg; a.target = "_blank"; }
-    else if (S.gmail) { a.href = "mailto:" + S.gmail; a.textContent = "Contact us"; }
+    else if (S.gmail) { a.setAttribute("data-mail", ""); a.textContent = a.closest(".cta") ? "Email us →" : "Contact us"; }
   });
   // Email buttons: on computers open Gmail's compose window in a new tab (works without a mail app);
   // on phones use mailto:, which opens the phone's mail app directly.
@@ -345,7 +345,7 @@ footer{padding:30px clamp(16px,6vw,90px);display:flex;justify-content:space-betw
       t.style.transform = `perspective(900px) rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*10}deg)`; t.style.setProperty("--mx", x*100+"%"); t.style.setProperty("--my", y*100+"%"); }
   });
   document.addEventListener("pointerout", e => { const t = e.target.closest(".tilt"); if (t && !t.contains(e.relatedTarget)) t.style.transform = ""; });
-  document.addEventListener("click", e => { if (e.target.closest("[data-wa2]")) { const w = document.querySelector("[data-wa]"); if (w && w.href.startsWith("http")) { e.preventDefault(); open(w.href, "_blank"); } } });
+  document.addEventListener("click", e => { if (e.target.closest("[data-wa2]")) { const w = document.querySelector("main [data-wa]") || document.querySelector("[data-mail]"); if (!w) return; if (w.href.startsWith("http")) { e.preventDefault(); open(w.href, "_blank"); } else if (w.href.startsWith("mailto:")) { e.preventDefault(); location.href = w.href; } } });
 })();
 </script>
 
