@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machli Coastal Kitchen (sample)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#160a06;--ink:#fbeee4;--muted:#d1b8a8;--chili:#ff5a36;--turmeric:#ffb627;--leaf:#4caf6a;--card:#22110b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.demo-bar{background:#05060f;color:#cfd;font-size:13px;text-align:center;padding:8px 12px}.demo-bar a{color:#3ef0d0;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:24px}.brand span{color:var(--turmeric)}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:14px 26px;border-radius:999px;background:var(--chili);color:#fff;font-weight:700;transition:transform .2s;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{transform:scale(1.04)}.btn.o{background:transparent;border:1px solid rgba(255,255,255,.3)}
+.hero{position:relative;min-height:78vh;display:grid;align-items:center;border-radius:32px;overflow:hidden;padding:60px clamp(20px,5vw,70px);
+  background:radial-gradient(circle at 80% 40%,rgba(255,182,39,.35),transparent 40%),radial-gradient(circle at 20% 90%,rgba(255,90,54,.4),transparent 45%),linear-gradient(160deg,#3a140a,#160a06)}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(46px,7vw,96px);line-height:.95;letter-spacing:-.02em;max-width:11ch}
+.hero h1 em{color:var(--turmeric);font-style:italic}
+.hero p{color:var(--muted);font-size:19px;max-width:480px;margin:20px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.plate{position:absolute;right:-60px;top:50%;width:min(520px,55vw);aspect-ratio:1;transform:translateY(-50%);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:18px}.open i{width:8px;height:8px;border-radius:50%;background:var(--leaf);box-shadow:0 0 12px var(--leaf)}
+section{padding:90px 0}
+h2{font-family:Fraunces,serif;font-size:clamp(34px,4.6vw,56px);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:34px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.tabs button.on{background:var(--turmeric);color:#1a0b05;border-color:var(--turmeric);font-weight:700}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 40px}
+.item{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.15)}
+.item b{font-weight:700;font-size:18px}.item small{display:block;color:var(--muted);font-size:14px}
+.item .dots{flex:1}.item .pr{font-family:Fraunces,serif;color:var(--turmeric);font-size:20px;white-space:nowrap}
+.veg,.nv{display:inline-block;width:12px;height:12px;border:2px solid var(--leaf);border-radius:2px;position:relative;margin-right:6px}
+.veg::after,.nv::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--leaf)}.nv{border-color:var(--chili)}.nv::after{background:var(--chili)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:14px}
+.g{border-radius:22px;position:relative;overflow:hidden;display:flex;align-items:end;padding:16px;font-weight:700}
+.g:nth-child(1){grid-column:span 2;grid-row:span 2;background:radial-gradient(circle at 50% 40%,#ff9a3c,#a8320f 60%,#3a140a)}
+.g:nth-child(2){background:radial-gradient(circle at 40% 40%,#fff1d6,#e9b97a 55%,#6b3a17)}
+.g:nth-child(3){background:radial-gradient(circle at 60% 50%,#7bd389,#2e7d4f 60%,#123b24)}
+.g:nth-child(4){grid-column:span 2;background:linear-gradient(120deg,#1b6f8c,#0b2f45);}
+.g:nth-child(5){background:radial-gradient(circle,#ffd36b,#d98e04 60%,#5a3a00)}
+.g svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border-radius:24px;padding:28px;border:1px solid rgba(255,255,255,.08)}
+.card h3{font-family:Fraunces,serif;font-size:24px;margin-bottom:8px}.card p{color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:14px}
+.order{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;box-shadow:0 14px 40px -10px rgba(255,90,54,.8)}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}.plate{opacity:.35}}
+</style></head><body>
+<div class="demo-bar">Sample website by <a href="../index.html">Karavali Web Studio</a> · fictional business · <a href="../index.html#pricing">see pricing</a></div>
+<div class="wrap">
+<nav><div class="brand">Machli<span>.</span></div><a class="btn o" href="#menu">Menu</a></nav>
+<div class="hero">
+  <svg class="plate" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#f3e9dc"/><circle cx="100" cy="100" r="78" fill="#fff8ef"/>
+    <path d="M55 105c15-25 55-30 80-10 8-6 14-8 20-6-4 6-4 12 0 18-6 2-12 0-20-6-25 20-65 15-80-6z" fill="#e2551f"/><circle cx="72" cy="100" r="3" fill="#2a1208"/>
+    <g fill="#4caf6a"><circle cx="130" cy="60" r="6"/><circle cx="140" cy="68" r="5"/><circle cx="60" cy="140" r="6"/></g><circle cx="120" cy="140" r="14" fill="#ffb627"/></svg>
+  <div><div class="open"><i></i>Open now · until 11 PM</div>
+  <h1>The coast, <em>on a plate.</em></h1>
+  <p>Kori rotti, ghee roast, fish thali and neer dosa, cooked the way Mangaluru grandmothers do it.</p>
+  <div class="cta"><a class="btn" href="#menu">See menu →</a><a class="btn o" href="#visit">Find us</a></div></div>
+</div>
+
+<section id="menu"><h2>Menu</h2><p class="sub">Fresh catch every morning from the harbour.</p>
+<div class="tabs" id="tabs"></div><div class="menu" id="menuList"></div></section>
+
+<section><h2>From our kitchen</h2><p class="sub">Your real food photos go here.</p>
+<div class="gallery">
+  <div class="g">Chicken ghee roast<svg viewBox="0 0 100 100"><circle cx="70" cy="30" r="30" fill="#fff"/></svg></div>
+  <div class="g" style="color:#3a1a05">Neer dosa</div><div class="g">Veg thali</div>
+  <div class="g">Sea view seating<svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 60 Q25 50 50 60 T100 60 T150 60 T200 60 V100 H0z" fill="#fff"/></svg></div>
+  <div class="g" style="color:#3a2500">Gadbad ice cream</div>
+</div></section>
+
+<section id="visit"><div class="info">
+  <div class="card"><h3>Visit</h3><p>Sample Road, near the beach<br>Mangaluru 575001</p></div>
+  <div class="card"><h3>Timings</h3><p>Lunch 12 – 3:30 PM<br>Dinner 7 – 11 PM<br>Tuesday closed</p></div>
+  <div class="card"><h3>Order &amp; reserve</h3><p>WhatsApp us your order or table booking. We reply in minutes.</p></div>
+</div></section>
+</div>
+<footer>© Machli Coastal Kitchen (sample) · Website by Karavali Web Studio</footer>
+<button class="btn order" onclick="alert('Demo only. On your real website this opens WhatsApp with the order ready to send.')">🛵 Order on WhatsApp</button>
+<script>
+const M = {
+  "Seafood": [["Fish thali","Rice, fish curry, fry, sukka, kokum","₹220",0],["Prawns ghee roast","Byadgi chilli, ghee, tamarind","₹380",0],["Pomfret tawa fry","Rava-crusted, masala","₹450",0],["Crab sukka","Grated coconut, spices","₹420",0]],
+  "Chicken": [["Kori rotti","Chicken curry with crispy rice wafers","₹260",0],["Chicken ghee roast","The Mangaluru classic","₹320",0],["Chicken sukka","Dry coconut masala","₹280",0]],
+  "Veg": [["Veg thali","Rice, sambar, 2 palyas, payasa","₹160",1],["Mushroom ghee roast","Our veg star","₹240",1],["Kadle manoli","Ivy gourd &amp; chickpeas","₹150",1]],
+  "Breakfast": [["Neer dosa (4)","With chutney","₹70",1],["Goli baje","Mangaluru bajji, 6 pcs","₹60",1],["Buns &amp; chutney","Sweet banana buns","₹50",1]],
+  "Desserts": [["Gadbad","The layered ice cream","₹140",1],["Elaneer payasa","Tender coconut kheer","₹110",1]]
+};
+const tabs = document.getElementById("tabs"), list = document.getElementById("menuList");
+function show(k){ tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.textContent===k));
+  list.innerHTML = M[k].map(([n,d,p,v])=>`<div class="item"><div><b><span class="${v?'veg':'nv'}"></span>${n}</b><small>${d}</small></div><span class="dots"></span><span class="pr">${p}</span></div>`).join(""); }
+Object.keys(M).forEach(k=>{ const b=document.createElement("button"); b.textContent=k; b.onclick=()=>show(k); tabs.appendChild(b); });
+show("Seafood");
+</script>
+</body></html>
