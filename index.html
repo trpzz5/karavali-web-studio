@@ -51,7 +51,7 @@ nav.solid{background:rgba(5,6,15,.55);backdrop-filter:blur(14px);border-bottom:1
 .btn.hot:hover{box-shadow:0 14px 60px -8px rgba(255,122,89,1)}
 .btn.sm{padding:10px 18px;font-size:13px}
 @media (max-width:760px){.links{display:none}.logo{font-size:16px;white-space:nowrap}nav .btn.sm{padding:9px 14px;font-size:12px;white-space:nowrap}}
-@media (max-width:480px){nav .btn.sm{display:none}}
+@media (max-width:380px){nav .btn.sm{padding:8px 11px}.logo{font-size:14px}}
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px clamp(16px,6vw,90px) 80px;max-width:1400px;margin:0 auto}
@@ -168,7 +168,7 @@ footer{padding:30px clamp(16px,6vw,90px);display:flex;justify-content:space-betw
 <nav id="nav">
   <a href="#" class="logo"><i></i><span class="bn">Karavali Web Studio</span></a>
   <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
-  <a class="btn sm hot mag" data-wa href="#contact">WhatsApp us</a>
+  <a class="btn sm hot mag" data-mail href="#contact"><span class="mailtext">Email us</span></a>
 </nav>
 
 <main>
@@ -288,7 +288,20 @@ footer{padding:30px clamp(16px,6vw,90px);display:flex;justify-content:space-betw
     if (waOK) { a.href = "https://wa.me/91" + S.whatsapp + "?text=" + waMsg; a.target = "_blank"; }
     else if (S.gmail) { a.href = "mailto:" + S.gmail; a.textContent = "Contact us"; }
   });
-  document.querySelectorAll("[data-mail]").forEach(a => { if (S.gmail) { a.href = "mailto:" + S.gmail + "?subject=Website%20enquiry"; a.querySelector(".mailtext").textContent = S.gmail; } });
+  // Email buttons: on computers open Gmail's compose window in a new tab (works without a mail app);
+  // on phones use mailto:, which opens the phone's mail app directly.
+  const subj = "Website enquiry", body = "Hi Karavali Web Studio,\n\nI'd like a free sample homepage for my business.\n\nBusiness name:\nType of business:\nPhone:\n";
+  const touch = matchMedia("(hover: none)").matches;
+  document.querySelectorAll("[data-mail]").forEach(a => {
+    if (!S.gmail) return;
+    a.href = touch
+      ? `mailto:${S.gmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`
+      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(S.gmail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    if (!touch) { a.target = "_blank"; a.rel = "noopener"; }
+    a.title = S.gmail;
+    const t = a.querySelector(".mailtext");
+    if (t && !a.closest("nav")) t.textContent = S.gmail;
+  });
   if (P.starter) document.querySelectorAll(".from").forEach(e => e.textContent = rs(P.starter.price));
   const plans = document.getElementById("plans");
   [["starter",""],["growth","Most popular"],["signature",""]].forEach(([k,tag]) => {
