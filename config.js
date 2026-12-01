@@ -1,7 +1,7 @@
 window.SITE = {
  "business_name": "Karavali Web Studio",
  "gmail": "karavaliwebstudio@gmail.com",
- "whatsapp": "",
+ "whatsapp": "9741660652",
  "pricing": {
   "starter": {
    "name": "Starter",
